@@ -22,3 +22,18 @@ How it plays:
 
 `main.py` is the whole engine: 2,786 bytes as committed, packed by
 `makefun compress` from its readable source.
+
+## Local grade
+
+Graded with the kit's local grader (one practice trial, 24 games against
+the house ladder, replayed from its cassette):
+
+- This entry: Elo 1065 (W2 / D19 / L3), replay-consistent.
+- House baseline (a checkers-lite port): Elo 469.
+
+The margin over the baseline comes mostly from not losing. The first
+version reset its node budget on every iterative-deepening pass and died
+on time; the final engine carries one global 12,000-node budget across
+all passes, so every move stays well inside the limit (worst move seen:
+0.31 s). A men-only mobility term fixed the passive endgame squeezes
+that cost the first version its three losses.
